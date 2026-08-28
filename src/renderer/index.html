@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cloud Sync</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Cloud Sync</h1>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="accounts">Cuentas</button>
+        <button class="tab-btn" data-tab="sync">Sincronizar</button>
+        <button class="tab-btn" data-tab="download">Descargar</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Cuentas -->
+      <section id="tab-accounts" class="tab-panel active">
+        <div class="card">
+          <h2>OneDrive</h2>
+          <p class="status" id="onedrive-status">Comprobando estado...</p>
+          <div class="field">
+            <label for="onedrive-client-id">Client ID (Azure App Registration)</label>
+            <input id="onedrive-client-id" type="text" placeholder="00000000-0000-0000-0000-000000000000" />
+          </div>
+          <div class="actions">
+            <button id="onedrive-connect-btn">Conectar OneDrive</button>
+            <button id="onedrive-disconnect-btn" class="secondary">Desconectar</button>
+          </div>
+          <div id="onedrive-device-code" class="device-code hidden"></div>
+          <p class="hint">¿No tenés Client ID todavía? Mirá <code>SETUP.md</code> para crear el registro de app en Azure.</p>
+        </div>
+
+        <div class="card">
+          <h2>MediaFire</h2>
+          <p class="status" id="mediafire-status">Comprobando estado...</p>
+          <div class="field">
+            <label for="mediafire-app-id">Application ID</label>
+            <input id="mediafire-app-id" type="text" />
+          </div>
+          <div class="field">
+            <label for="mediafire-api-key">API Key</label>
+            <input id="mediafire-api-key" type="text" />
+          </div>
+          <div class="field">
+            <label for="mediafire-email">Email de MediaFire</label>
+            <input id="mediafire-email" type="email" />
+          </div>
+          <div class="field">
+            <label for="mediafire-password">Contraseña</label>
+            <input id="mediafire-password" type="password" />
+          </div>
+          <div class="actions">
+            <button id="mediafire-connect-btn">Conectar MediaFire</button>
+            <button id="mediafire-disconnect-btn" class="secondary">Desconectar</button>
+          </div>
+          <p class="hint">¿No tenés Application ID / API Key? Mirá <code>SETUP.md</code> para crear la Developer App en MediaFire.</p>
+        </div>
+      </section>
+
+      <!-- Sincronizar -->
+      <section id="tab-sync" class="tab-panel">
+        <div class="card">
+          <h2>Agregar carpeta a sincronizar</h2>
+          <div class="field">
+            <label>Carpeta local</label>
+            <div class="row">
+              <input id="sync-local-path" type="text" readonly placeholder="Elegí una carpeta..." />
+              <button id="sync-pick-folder-btn">Elegir carpeta</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sync-service">Servicio destino</label>
+            <select id="sync-service">
+              <option value="onedrive">OneDrive</option>
+              <option value="mediafire">MediaFire</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sync-remote-path">Carpeta remota (se crea si no existe)</label>
+            <input id="sync-remote-path" type="text" placeholder="ej: Backups/Fotos" />
+          </div>
+          <div class="actions">
+            <button id="sync-add-btn">Agregar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Carpetas sincronizadas</h2>
+          <table class="pairs-table">
+            <thead>
+              <tr>
+                <th>Carpeta local</th>
+                <th>Servicio</th>
+                <th>Carpeta remota</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="sync-pairs-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Descargar -->
+      <section id="tab-download" class="tab-panel">
+        <div class="card">
+          <h2>Descargar carpeta remota</h2>
+          <div class="field">
+            <label for="download-service">Servicio</label>
+            <select id="download-service">
+              <option value="onedrive">OneDrive</option>
+              <option value="mediafire">MediaFire</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="download-remote-path">Carpeta remota (vacío = raíz)</label>
+            <div class="row">
+              <input id="download-remote-path" type="text" placeholder="ej: Backups/Fotos" />
+              <button id="download-list-btn">Listar</button>
+            </div>
+          </div>
+          <ul id="download-remote-listing" class="listing"></ul>
+          <div class="field">
+            <label>Carpeta local destino</label>
+            <div class="row">
+              <input id="download-local-path" type="text" readonly placeholder="Elegí una carpeta destino..." />
+              <button id="download-pick-folder-btn">Elegir carpeta</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="download-start-btn">Descargar carpeta</button>
+          </div>
+          <p id="download-progress" class="hint"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <h3>Actividad</h3>
+      <ul id="activity-log" class="activity-log"></ul>
+    </footer>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

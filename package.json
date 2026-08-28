@@ -1,0 +1,36 @@
+{
+  "name": "cloud-sync-app",
+  "version": "0.1.0",
+  "description": "Sincroniza carpetas locales con OneDrive o MediaFire, y descarga carpetas remotas a disco.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@azure/msal-node": "^2.16.2",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "chokidar": "^3.6.0",
+    "electron-store": "^8.2.0",
+    "form-data": "^4.0.0",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.jarek.cloudsyncapp",
+    "productName": "Cloud Sync",
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ]
+  }
+}
